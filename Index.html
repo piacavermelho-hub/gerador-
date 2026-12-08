@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador Nano Banana</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 500px; margin: auto; text-align: center; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; font-size: 16px; box-sizing: border-box; }
+    img { max-width: 100%; margin-top: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Gerador Nano Banana</h2>
+  <input type="text" id="prompt" placeholder="Descreva a imagem que você quer...">
+  <button onclick="gerarImagem()">Gerar Imagem</button>
+  <div id="resultado"></div>
+
+  <script>
+    async function gerarImagem() {
+      const prompt = document.getElementById("prompt").value;
+      const container = document.getElementById("resultado");
+      if (!prompt) return alert("Digite uma descrição primeiro!");
+
+      container.innerHTML = "<p>Gerando imagem com Nano Banana...</p>";
+
+      try {
+        const imagem = await puter.ai.txt2img(prompt, {
+          model: "google/gemini-3.1-flash-image"
+        });
+        container.innerHTML = "";
+        container.appendChild(imagem);
+      } catch (erro) {
+        container.innerHTML = "<p>Erro ao gerar: " + erro.message + "</p>";
+      }
+    }
+  </script>
+</body>
+</html>
